@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import { useState, type FormEvent } from 'react';
-import { friendlyFailure, list, useResource } from './ui';
-import { useApplication, type Data } from './provider';
+import { friendlyFailure, list } from './ui';
+import { useApplication, useResource, type Data } from './provider';
 
 const packages = [
   { days: 1, cost: 5, label: 'Quick test', detail: 'A short boost' },
