@@ -92,6 +92,21 @@ export async function getOfflineStory(storyId) { return read('stories', storyId)
 export async function getOfflineChapter(chapterId) { return read('chapters', chapterId); }
 export async function getOfflineChapters(storyId) { return (await readAll('chapters')).filter(chapter => chapter.story_id === storyId).sort((a, b) => a.chapter_order - b.chapter_order); }
 
+export async function saveOfflineResumePoint(storyId, chapterId) {
+  const db = await openDatabase();
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction('stories', 'readwrite');
+    const store = transaction.objectStore('stories');
+    const request = store.get(storyId);
+    request.onsuccess = () => {
+      if (request.result) store.put({ ...request.result, last_offline_chapter_id: chapterId, offline_last_read_at: new Date().toISOString() });
+    };
+    transaction.oncomplete = () => { db.close(); resolve(); };
+    transaction.onerror = () => { db.close(); reject(transaction.error || new Error('Could not save offline reading progress.')); };
+    transaction.onabort = () => { db.close(); reject(transaction.error || new Error('Could not save offline reading progress.')); };
+  });
+}
+
 export function validateOfflineChapter(chapter, storyId, chapterId) {
   if (!chapter || chapter.id !== chapterId || chapter.story_id !== storyId) {
     throw new Error('A downloaded chapter did not match this story. Try the download again.');

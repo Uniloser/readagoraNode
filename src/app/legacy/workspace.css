@@ -29,7 +29,7 @@
   
   .event-cta{position:absolute;z-index:2;right:17px;bottom:16px;left:17px;display:flex;align-items:center;justify-content:space-between;min-height:42px;padding:0 14px;border-radius:5px;background:#fff;color:#332d61;font-size:10px;font-weight:800;letter-spacing:.35px}
   .event-cta:hover{background:#fff3ed}
-  .sponsor-card{position:relative;overflow:hidden;border:1px solid var(--theme-border);border-radius:6px;background:#171719}
+  .sponsor-card{position:relative;overflow:hidden;border:1px solid var(--theme-border);border-radius:6px;background:#1c1c1e}
   .sponsor-label{display:block;padding:11px 14px 0;color:var(--theme-text-muted);font-size:9px;font-weight:700;letter-spacing:1.3px}
   .sponsor-art{display:block;width:100%;max-height:260px;aspect-ratio:4/3;object-fit:cover;margin-top:11px;background:#232327}
   .sponsor-copy{padding:15px 16px 17px}
@@ -39,7 +39,7 @@
   .sponsor-copy strong{display:block;margin-top:11px;font-size:11px;line-height:1.5}
   .sponsor-cta{display:flex;align-items:center;justify-content:space-between;margin-top:17px;padding:11px 12px;border-radius:8px;background:var(--theme-text);color:#161617;font-size:10px;font-weight:700}
   .sponsor-cta:hover{background:#fff}
-  .partner-card{background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.18) 0%,rgba(255,255,255,.035) 35%,transparent 68%),#171719}
+  .partner-card{background:radial-gradient(ellipse at 100% 0%,rgba(255,255,255,.18) 0%,rgba(255,255,255,.035) 35%,transparent 68%),#1c1c1e}
   .rail-note{padding:16px;border:1px solid var(--theme-border);border-radius:6px;background:#111113}
   .rail-note p{margin:8px 0 12px}
   .rail-note>a{display:flex;justify-content:space-between;color:#e1d9eb;font-size:10px}
@@ -175,6 +175,18 @@
 @media(max-width:760px){.comic-panel-list article{grid-template-columns:64px minmax(50px,1fr);gap:8px}.comic-panel-actions{grid-column:1/-1;justify-content:flex-start}.comic-panel-list img{width:64px;height:82px}.comic-editor-actions{align-items:stretch}.comic-editor-actions>.outline-button{flex:1}}
 
 .workspace.workroom-page{max-width:1440px;padding:24px clamp(18px,4vw,56px) 48px}
+.workroom-entry{width:min(820px,100%);min-height:min(680px,calc(100svh - 80px));margin:0 auto;padding:clamp(32px,7vw,76px) clamp(20px,7vw,72px);display:flex;flex-direction:column;justify-content:center;background:radial-gradient(ellipse at 90% 8%,color-mix(in srgb,var(--theme-accent-surface) 72%,transparent),transparent 46%);border-top:1px solid var(--theme-border)}
+.workroom-entry>.eyebrow{color:var(--theme-accent-text);font-size:10px;letter-spacing:1.5px}
+.workroom-entry h1{max-width:680px;margin:16px 0 12px;font-family:var(--font-serif);font-size:clamp(36px,6vw,62px);font-weight:500;line-height:1.04;letter-spacing:-1.8px}
+.workroom-entry>p{max-width:570px;margin:0;color:var(--theme-text-muted);font-size:15px;line-height:1.7}
+.workroom-entry-actions{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+.workroom-entry-actions :is(.primary-button,.outline-button){min-height:46px;padding:12px 18px}
+.workroom-entry ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.workroom-entry ol li{display:grid;gap:13px;min-height:90px;padding:14px;border-top:1px solid var(--theme-border);color:var(--theme-text);font-size:12px;line-height:1.45}
+.workroom-entry ol b{color:var(--theme-text-subtle);font-size:10px;font-weight:600;letter-spacing:1px}
+.workroom-entry-guide{align-self:flex-start;margin-top:24px;color:var(--theme-text-muted);font-size:12px;text-underline-offset:4px}
+.workroom-entry-guide span{padding-left:5px;color:var(--theme-accent-text)}
+@media(max-width:620px){.workroom-entry{min-height:calc(100svh - 24px);padding:40px 8px 76px}.workroom-entry h1{font-size:clamp(36px,12vw,52px);letter-spacing:-1.3px}.workroom-entry>p{font-size:14px}.workroom-entry-actions{align-items:stretch;flex-direction:column}.workroom-entry-actions :is(.primary-button,.outline-button){justify-content:center;width:100%}.workroom-entry ol{grid-template-columns:1fr;gap:0}.workroom-entry ol li{grid-template-columns:32px minmax(0,1fr);align-items:center;min-height:54px;padding:10px 0}.workroom-entry ol b{align-self:center}}
 .workroom-dashboard-shell{min-width:0}
 .workroom-dashboard-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid var(--theme-border)}
 .workroom-dashboard-heading h1{margin:4px 0 0;font-size:clamp(22px,2.4vw,30px);letter-spacing:-.7px}
@@ -196,6 +208,7 @@
 .workroom-dashboard .workroom-welcome h2{font-size:21px}
 .workroom-dashboard .workroom-welcome-actions{flex:0 0 auto}
 .workroom-dashboard .workroom-stories-panel{scroll-margin-top:20px}
+
 
 @media(max-width:760px){
   .workspace.workroom-page{padding:16px 14px 32px}

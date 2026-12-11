@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ legacyPat
   let title = prettyLastPart;
   let description = 'Explore stories, creator tools, and community features on ReadAgora.';
 
-  if (path === '/discover' || path === '/feed') { title = 'Discover stories'; description = 'Find your next world in stories and comics from ReadAgora creators.'; }
+  if (path === '/discover' || path === '/feed') { title = 'Read stories and comics'; description = 'Browse stories and comics from independent creators, and find something worth reading.'; }
   else if (path === '/write') { title = 'Creator Workroom'; description = 'Create stories, edit chapters, and manage your ReadAgora catalogue.'; }
   else if (path === '/privacy' || path === '/legal/privacy') { title = 'Privacy policy'; description = 'Learn how ReadAgora handles account information, stories, and reading activity.'; }
   else if (path === '/terms' || path === '/legal/terms' || path.endsWith('/community-terms') || path.endsWith('/communityconsent')) { title = 'Community terms'; description = 'Read the rules for creating, sharing, and discussing content on ReadAgora.'; }

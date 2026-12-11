@@ -3,7 +3,7 @@ export function createSearchController({ api, esc, image, author, navigate }) {
   let requestId = 0;
 
   function searchResults() {
-    return `<div class="search-overlay"><div class="search-dialog"><button class="close-search" aria-label="Close search">×</button><span class="eyebrow">FIND YOUR NEXT WORLD</span><input id="overlay-search" autofocus type="search" placeholder="A title, genre, or creator…" /><div id="search-results" class="search-results"><p>Start typing to explore ReadAgora.</p></div></div></div>`;
+    return `<div class="search-overlay"><div class="search-dialog"><button class="close-search" aria-label="Close search">×</button><span class="eyebrow">SEARCH READAGORA</span><input id="overlay-search" autofocus type="search" placeholder="A title, genre, or creator…" /><div id="search-results" class="search-results"><p>Search by title, genre, or creator.</p></div></div></div>`;
   }
 
   function openSearch(message = '') {
@@ -11,7 +11,7 @@ export function createSearchController({ api, esc, image, author, navigate }) {
     const overlay = document.querySelector('.search-overlay');
     overlay.classList.add('visible');
     const results = overlay.querySelector('#search-results');
-    results.innerHTML = message ? `<p>${esc(message)}</p>` : '<p>Start typing to explore ReadAgora.</p>';
+    results.innerHTML = message ? `<p>${esc(message)}</p>` : '<p>Search by title, genre, or creator.</p>';
     const input = overlay.querySelector('#overlay-search'); input.focus();
     input.addEventListener('input', () => scheduleSearch(input.value));
     input.addEventListener('keydown', event => { if (event.key === 'Escape') overlay.remove(); });
@@ -26,7 +26,7 @@ export function createSearchController({ api, esc, image, author, navigate }) {
   async function searchStories(query) {
     const results = document.querySelector('.search-overlay.visible #search-results') || document.querySelector('.search-page #search-results');
     const currentRequest = ++requestId;
-    if (!results || !query.trim()) { if (results) results.innerHTML = '<p>Start typing to explore ReadAgora.</p>'; return; }
+    if (!results || !query.trim()) { if (results) results.innerHTML = '<p>Search by title, genre, or creator.</p>'; return; }
     results.innerHTML = '<p>Searching&#8230;</p>';
     try {
       const stories = await api(`/search?q=${encodeURIComponent(query.trim())}`);

@@ -1,0 +1,19 @@
+.flag-competition{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:16px;overflow:hidden;background:#f4f0e8;color:#20251d;padding:clamp(24px,3.5vw,56px);margin-bottom:28px;border:1px solid #e4dfd4;text-align:left;color-scheme:light}
+.flag-competition-copy{position:relative;z-index:1}
+.flag-competition .flag-competition-eyebrow{margin:0 0 22px;font-size:clamp(12px,1.15vw,16px);font-weight:800;letter-spacing:.13em;text-transform:uppercase;line-height:1.5;color:#20251d}
+.flag-competition h2{font-family:Impact,'Arial Narrow','Arial Black',sans-serif;font-size:clamp(54px,6.6vw,104px);font-weight:900;letter-spacing:-.045em;line-height:.96;margin:0;color:#20251d;text-wrap:normal}
+.flag-competition .flag-competition-tagline{font-size:clamp(17px,1.8vw,26px);line-height:1.4;margin:20px 0;color:#20251d}
+.flag-competition-prize{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:0 0 22px;color:#20251d}
+.flag-competition-prize span{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.flag-competition-prize strong{display:inline-block;background:#e77b2c;color:#20251d;padding:5px 13px;font-size:26px;font-weight:900;transform:rotate(-2deg)}
+.flag-competition-prize-description{font-size:18px;font-weight:700;margin:0 0 20px;color:#20251d}
+.flag-competition-actions{display:flex;gap:12px;flex-wrap:wrap}
+.flag-competition-actions a{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:50px;padding:11px 22px;border:2px solid #20251d;border-radius:0;font-size:17px;font-weight:800;text-decoration:none;line-height:1.25}
+.flag-competition-actions .flag-competition-primary{background:#20251d;color:#f4f0e8}
+.flag-competition-actions .flag-competition-secondary{background:transparent;color:#20251d}
+.flag-competition-actions a:hover{background:#aab581;color:#20251d}
+.flag-competition a:focus-visible,.flag-competition button:focus-visible{outline:3px solid #c85816;outline-offset:5px}
+.flag-competition-art{width:100%;height:auto;max-height:460px;align-self:center;transform:rotate(-3deg)}
+.flag-competition .flag-competition-dismiss{position:absolute;z-index:2;right:12px;top:10px;width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:#20251d;font-size:34px;line-height:1;cursor:pointer;padding:0}
+@media(min-width:1500px){.flag-competition{grid-template-columns:minmax(0,1.3fr) minmax(260px,1fr)}}
+@media(max-width:700px){.flag-competition{padding:25px 22px 28px;grid-template-columns:minmax(0,1fr);gap:0}.flag-competition .flag-competition-eyebrow{max-width:85%;font-size:11px;letter-spacing:.09em;margin-bottom:19px}.flag-competition h2{font-size:clamp(56px,12.5vw,86px);max-width:100%}.flag-competition-art{position:absolute;width:130px;right:0;top:65px;opacity:.2;z-index:0}.flag-competition .flag-competition-tagline{font-size:17px;max-width:260px;margin:18px 0}.flag-competition-actions{gap:10px}.flag-competition-actions a{font-size:15px;padding:12px 15px;min-height:48px}.flag-competition-prize{gap:9px;margin-bottom:20px}.flag-competition-prize strong{font-size:24px}}

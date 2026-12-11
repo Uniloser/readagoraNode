@@ -11,3 +11,13 @@ export function FeaturedStoryCard({ story }: { story: Story }) {
   const author = story.author?.display_name || story.author?.username || 'ReadAgora creator';
   return <section className="discover-feature" aria-label="Featured story"><Link className="discover-feature-cover" href={`/story/${encodeURIComponent(story.id)}`} prefetch={false} aria-label={`Read ${story.title} by ${author}`}><StoryCover src={story.cover_url} title={story.title} featured /></Link><div className="discover-feature-copy"><span className="eyebrow">{story.content_type === 'comic' ? 'FEATURED VISUAL STORY' : 'A STORY TO DISCOVER'}</span><h2>{story.title}</h2><p className="discover-feature-author">by {author}</p>{story.description && <p className="discover-feature-description">{story.description}</p>}<div className="discover-feature-meta"><span>{story.genre || 'Original'}</span><span>{Number(story.view_count||story.views_count||0).toLocaleString('en',{notation:'compact',maximumFractionDigits:1})} reads</span>{story.content_type === 'comic' && <span>Comic</span>}</div><Link className="discover-feature-action" href={`/story/${encodeURIComponent(story.id)}`} prefetch={false}>Open story <span aria-hidden="true">→</span></Link></div></section>;
 }
+
+export function FeaturedCarousel({ stories }: { stories: Story[] }) {
+  return <div className="web-featured-rail" aria-label="Stories picked for you">{stories.map((story,index)=>{
+    const author=story.author?.display_name||story.author?.username||'ReadAgora creator';
+    return <Link className="web-featured-card" href={`/story/${encodeURIComponent(story.id)}`} prefetch={false} key={story.id} aria-label={`Read ${story.title} by ${author}`}>
+      <span className="web-featured-cover"><StoryCover src={story.cover_url} title={story.title}/></span>
+        <span className="web-featured-copy"><b>{story.title}</b><span className="web-featured-meta"><span className="web-featured-genre">{story.genre||'Original'}</span><span className="web-featured-reads">{Number(story.view_count||story.views_count||0).toLocaleString('en',{notation:'compact',maximumFractionDigits:1})} reads</span></span>{story.description&&<small>{story.description}</small>}</span>
+    </Link>;
+  })}</div>;
+}

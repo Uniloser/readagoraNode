@@ -5,7 +5,7 @@ const ThemeContext = createContext<{ theme: 'dark' | 'light'; preference: ThemeP
 export function ThemeProvider({ children }: { children: ReactNode }) {
   // Start from the same deterministic value on the server and during hydration.
   // Persisted preference is applied after mount to avoid mismatched markup.
-  const [preference, setPreferenceState] = useState<ThemePreference>('system');
+  const [preference, setPreferenceState] = useState<ThemePreference>('dark');
   const [systemDark, setSystemDark] = useState(false);
   const theme = preference === 'system' ? (systemDark ? 'dark' : 'light') : preference;
   useEffect(() => {
@@ -37,7 +37,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.themePreference = preference;
-    const color = theme === 'light' ? '#f5f5f6' : '#000000';
+    const color = theme === 'light' ? '#f7f3f2' : '#000000';
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
   }, [theme, preference]);
   const setPreference = useCallback((next: ThemePreference) => {

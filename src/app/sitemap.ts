@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { getPublicStories } from '@/lib/seo/public-content';
 
 const siteUrl = 'https://readagora.com';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const pages: Array<[string, MetadataRoute.Sitemap[number]['changeFrequency'], number]> = [
     ['/', 'daily', 1],
     ['/discovery/all', 'daily', 0.8],
@@ -22,9 +23,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ['/account-deletion', 'yearly', 0.2],
   ];
 
-  return pages.map(([path, changeFrequency, priority]) => ({
+  const staticEntries: MetadataRoute.Sitemap = pages.map(([path, changeFrequency, priority]) => ({
     url: new URL(path, siteUrl).toString(),
     changeFrequency,
     priority,
   }));
+
+  const stories = await getPublicStories();
+  const storyEntries: MetadataRoute.Sitemap = stories.map((story) => ({
+    url: new URL(`/story/${encodeURIComponent(story.id)}`, siteUrl).toString(),
+    ...(story.updated_at || story.published_at ? { lastModified: story.updated_at || story.published_at } : {}),
+    changeFrequency: 'weekly',
+    priority: 0.7,
+  }));
+
+  return [...staticEntries, ...storyEntries];
 }

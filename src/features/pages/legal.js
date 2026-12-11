@@ -18,7 +18,7 @@ export function createLegalPages({ esc, header, footer, mobileTabs }) {
 
   function policyPage(kind) {
     const sections = [
-      ['Information you provide', 'We use your email and authentication information to secure your account. Your username, display name, bio, avatar, stories, comic panels, and comments power the profile and publishing features. Public profiles and published work are visible to other people.'],
+      ['Information you provide', 'We use your email and authentication information to secure your account. We store your date of birth to apply the mature-story age restriction; it is not shown on your public profile. Your username, display name, bio, avatar, stories, comic panels, and comments power the profile and publishing features. Public profiles and published work are visible to other people.'],
       ['Activity and device information', 'We store reading progress, bookmarks, follows, likes, reading events, reward activity, and promotion interactions to operate ReadAgora and show creator statistics. If you enable notifications, we store a push token or browser subscription and its platform.'],
       ['How information is used', 'We use information to authenticate you, display stories, save progress, deliver notifications, measure reading activity, and handle safety reports. Supabase provides authentication, database, and file storage. Hosting providers process requests to run the service.'],
       ['Photos and notifications', 'Images you select for a cover, avatar, or comic are uploaded to ReadAgora. You can decline optional permissions. Uploaded image URLs may be publicly accessible, so do not upload confidential images.'],

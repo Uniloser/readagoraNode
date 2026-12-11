@@ -70,7 +70,7 @@ export function ProfilePage() {
           </section>
 
           <section className="profile-promo-card">
-            <div><span className="eyebrow">FOR READERS &amp; CREATORS</span><h2>Make your next chapter count</h2><p>Keep reading, share your work, and grow with ReadAgora.</p></div>
+            <div><span className="eyebrow">FOR READERS &amp; CREATORS</span><h2>Read more. Write more.</h2><p>Keep track of what you read and share your own stories.</p></div>
             <Link className="primary-button" href="/workroom">Explore creator tools <span aria-hidden="true">→</span></Link>
           </section>
 

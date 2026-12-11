@@ -21,18 +21,19 @@ import Script from 'next/script';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://readagora.com'),
-  title: { default: 'ReadAgora.com — Find your next world', template: '%s · ReadAgora.com' },
-  description: 'ReadAgora is a home for stories, comics, and independent creators. Discover your next world at ReadAgora.com.',
+  title: { default: 'ReadAgora | Stories and comics from independent creators', template: '%s | ReadAgora' },
+  description: 'Read stories and comics from independent creators, or publish your own on ReadAgora.',
   applicationName: 'ReadAgora.com',
   manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'website',
     siteName: 'ReadAgora.com',
-    title: 'ReadAgora.com — Find your next world',
-    description: 'Read stories and comics from independent creators. Find your next world on ReadAgora.',
+    title: 'ReadAgora | Stories and comics from independent creators',
+    description: 'Read stories and comics from independent creators, or publish your own on ReadAgora.',
     url: 'https://readagora.com/',
   },
-  alternates: { canonical: '/' },
+  // Page canonicals belong to individual routes. A root-level canonical is
+  // inherited by every page and would incorrectly point all routes at "/".
   icons: { icon: '/assets/mark.png', apple: '/assets/mark.png' },
 };
 
@@ -41,11 +42,8 @@ export const viewport: Viewport = { themeColor: '#000000', colorScheme: 'light d
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" suppressHydrationWarning>
     <head>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" />
       <Script id="readagora-theme-init" strategy="beforeInteractive">
-        {"try{var p=localStorage.getItem('readagora-theme')||'light';var m=matchMedia('(prefers-color-scheme: dark)');var apply=()=>{var d=p==='system'?m.matches:p==='dark';document.documentElement.dataset.themePreference=p;document.documentElement.dataset.theme=d?'dark':'light';var c=document.querySelector('meta[name=theme-color]');if(c)c.content=d?'#000000':'#f5f5f6'};apply();m.addEventListener('change',apply)}catch{document.documentElement.dataset.themePreference='light';document.documentElement.dataset.theme='light'}"}
+        {"try{var p=localStorage.getItem('readagora-theme')||'dark';var m=matchMedia('(prefers-color-scheme: dark)');var apply=()=>{var d=p==='system'?m.matches:p==='dark';document.documentElement.dataset.themePreference=p;document.documentElement.dataset.theme=d?'dark':'light';var c=document.querySelector('meta[name=theme-color]');if(c)c.content=d?'#000000':'#f7f3f2'};apply();m.addEventListener('change',apply)}catch{document.documentElement.dataset.themePreference='dark';document.documentElement.dataset.theme='dark'}"}
       </Script>
     </head>
     <body><ThemeProvider><PwaRegister />{children}</ThemeProvider></body>

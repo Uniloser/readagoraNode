@@ -1,7 +1,7 @@
 import { ApplicationFrame } from '@/components/application/frame';
 import { DiscoveryPage } from '@/components/application/discovery';
 
-export const metadata = { title: 'Discover stories', description: 'Find your next world in stories and comics from ReadAgora creators.' };
+export const metadata = { title: 'Read stories and comics', description: 'Browse stories and comics from independent creators, and find something worth reading.' };
 
 export default function HomePage() {
   return <ApplicationFrame><DiscoveryPage /></ApplicationFrame>;

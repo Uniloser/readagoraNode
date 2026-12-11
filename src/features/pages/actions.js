@@ -46,7 +46,7 @@ export function createAccountAndWorkroomActions(deps) {
       storeThemePreference(next);
       window.dispatchEvent(new CustomEvent('readagora-theme-change', { detail: next }));
       const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.content = next === 'light' ? '#f5f5f6' : '#000000';
+      if (themeColor) themeColor.content = next === 'light' ? '#f7f3f2' : '#000000';
       render(); return;
     }
     if (action === 'theme-preference' && ['system', 'light', 'dark'].includes(button.dataset.theme)) {
@@ -59,7 +59,7 @@ export function createAccountAndWorkroomActions(deps) {
       document.documentElement.dataset.themePreference = preference;
       document.documentElement.dataset.theme = resolved;
       const themeColor = document.querySelector('meta[name="theme-color"]');
-      if (themeColor) themeColor.content = resolved === 'light' ? '#f5f5f6' : '#000000';
+      if (themeColor) themeColor.content = resolved === 'light' ? '#f7f3f2' : '#000000';
       render(); return;
     }
     if (['post-like', 'post-save', 'follow'].includes(action) && !state.session) {

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import styles from './onboarding.module.css';
 
 const slides = [
-  { mark: '01', icon: '▤', kicker: 'FIND YOUR NEXT FAVORITE', title: 'Stories worth discovering', body: 'Discover original stories from emerging writers and find a new world to get lost in.' },
+  { mark: '01', icon: '▤', kicker: 'FIND A STORY TO READ', title: 'Stories worth discovering', body: 'Read original stories from independent writers.' },
   { mark: '02', icon: '⌑', kicker: 'MAKE READING YOURS', title: 'Read your way', body: 'Follow stories, shape your reading experience, and pick up right where you stopped.' },
   { mark: '03', icon: '✧', kicker: 'FOR READERS AND WRITERS', title: 'Write. Share. Connect.', body: 'Publish your stories, build an audience, and meet readers and writers who get it.' },
 ];

@@ -70,7 +70,7 @@ function wrapText(value, width, fontSize, maximumLines) {
 }
 
 function fontFamily(style) {
-  if (style === 'serif') return 'Georgia,serif';
+  if (style === 'serif') return 'Spectral,Georgia,serif';
   if (style === 'handwritten') return 'Comic Sans MS,cursive';
   return 'Arial,sans-serif';
 }

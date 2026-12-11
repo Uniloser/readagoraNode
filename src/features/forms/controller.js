@@ -36,7 +36,7 @@ async function handleFormSubmit(event) {
         state.authNotice = '';
       }
       const body = { email: String(values.email).trim(), password: String(values.password) };
-      const authBody = { ...body, ...(type === 'signup' ? { username: String(values.username).trim() } : {}) };
+      const authBody = { ...body, ...(type === 'signup' ? { username: String(values.username).trim(), date_of_birth: values.date_of_birth } : {}) };
       const authPath = `/auth/${type === 'login' ? 'signin' : 'signup'}`;
       const useLocalBrowserAuth = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
       const browserAuth = async () => {
@@ -184,8 +184,8 @@ async function handleFormSubmit(event) {
       formMessage(form, 'Profile updated.'); await loadPage('profile-settings'); return;
     }
     if (type === 'discovery-preferences') {
-      await api('/discovery/preferences', { method: 'PUT', body: { showAiGenerated: values.show_ai_generated === 'on' } });
-      formMessage(form, 'Discovery preference saved.'); return;
+      await api('/discovery/preferences', { method: 'PUT', body: { showAiGenerated: values.show_ai_generated === 'on', allowMature: values.allow_mature === 'on' } });
+      formMessage(form, 'Discovery preferences saved.'); return;
     }
     if (type === 'post') {
       const content = String(values.content || '').trim();
