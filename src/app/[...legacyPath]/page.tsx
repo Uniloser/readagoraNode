@@ -9,6 +9,7 @@ import { EventsPage } from '@/components/application/events';
 import { WorkroomPage } from '@/components/application/workroom';
 import { StoryPage } from '@/components/application/stories';
 import { isUuid } from '@/lib/routing/identifiers.js';
+import { getPublicCreator } from '@/lib/seo/public-content';
 
 const profileTitles: Record<string, string> = {
   settings: 'Profile settings', balance: 'Gem balance', gems: 'Gem balance', rewards: 'Rewards',
@@ -47,6 +48,26 @@ export async function generateMetadata({ params }: { params: Promise<{ legacyPat
   else if (legacyPath[0] === 'workroom') { title = legacyPath.length > 2 ? 'Manage your story' : 'Creator Workroom'; description = 'Create stories, edit chapters, and manage your ReadAgora catalogue.'; }
   else if (legacyPath[0] === 'creator' || legacyPath[0] === 'user') { title = legacyPath.length > 1 ? `${legacyPath[1]} on ReadAgora` : 'Creator guide'; description = 'Meet ReadAgora creators and explore their stories.'; }
 
+  if ((legacyPath[0] === 'creator' || legacyPath[0] === 'user') && legacyPath[1]) {
+    const creator = await getPublicCreator(legacyPath[1]);
+    if (!creator) return { title: 'Creator not found', robots: { index: false, follow: false } };
+    title = `${creator.display_name || creator.username} (@${creator.username}) on ReadAgora`;
+    const bio = String(creator.bio || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    description = bio ? (bio.length > 155 ? `${bio.slice(0, 152).trimEnd()}…` : bio) : `Discover stories by ${creator.display_name || creator.username} on ReadAgora.`;
+    return {
+      title,
+      description,
+      alternates: { canonical: `/creator/${encodeURIComponent(creator.username)}` },
+      openGraph: {
+        type: 'profile',
+        title,
+        description,
+        url: `/creator/${encodeURIComponent(creator.username)}`,
+        ...(creator.avatar_url ? { images: [{ url: creator.avatar_url, alt: `${creator.display_name || creator.username} profile` }] } : {}),
+      },
+    };
+  }
+
   return {
     title,
     description,
@@ -76,7 +97,27 @@ export default async function LegacyRoutePage({ params, searchParams }: { params
     return <ApplicationFrame><AuthPage mode={mode} /></ApplicationFrame>;
   }
   if (section === 'creator' || section === 'user') {
-    return <ApplicationFrame><CreatorPage username={id} /></ApplicationFrame>;
+    if (!id) return <ApplicationFrame><CreatorPage /></ApplicationFrame>;
+    const creator = await getPublicCreator(id);
+    if (!creator) notFound();
+    const stories = Array.isArray(creator.publishedStories) ? creator.publishedStories as Record<string, unknown>[] : [];
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      dateModified: stories.map(story => story.updated_at).filter(Boolean).sort().at(-1),
+      mainEntity: {
+        '@type': 'Person',
+        name: creator.display_name || creator.username,
+        alternateName: creator.username,
+        identifier: creator.id,
+        ...(creator.bio ? { description: creator.bio } : {}),
+        ...(creator.avatar_url ? { image: creator.avatar_url } : {}),
+      },
+    };
+    return <ApplicationFrame>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <CreatorPage username={id} initialCreator={{ user: creator, stories }} />
+    </ApplicationFrame>;
   }
   if (section === 'community') {
     const postId = id === 'post' ? action : legacyPath.length === 2 ? id : undefined;

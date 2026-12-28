@@ -1,5 +1,3 @@
-const apiBase = '/api/backend';
-
 export type PublicStory = {
   id: string;
   title?: string;
@@ -13,6 +11,16 @@ export type PublicStory = {
   published_at?: string;
   updated_at?: string;
   author?: { username?: string; display_name?: string };
+  [key: string]: unknown;
+};
+
+export type PublicCreator = {
+  id: string;
+  username: string;
+  display_name?: string;
+  bio?: string;
+  avatar_url?: string;
+  publishedStories?: PublicStory[];
   [key: string]: unknown;
 };
 
@@ -45,18 +53,49 @@ export async function getPublicStory(id: string): Promise<PublicStory | null> {
   }
 }
 
-export async function getPublicStories(): Promise<PublicStory[]> {
-  const url = apiUrl('/stories?limit=1000&offset=0');
-  if (!url) return [];
+export async function getPublicCreator(username: string): Promise<PublicCreator | null> {
+  const url = apiUrl(`/users/${encodeURIComponent(username)}`);
+  if (!url) return null;
   try {
-    const response = await fetch(url, { headers: { Accept: 'application/json' }, next: { revalidate: 3600 } });
-    if (!response.ok) return [];
+    const response = await fetch(url, { headers: { Accept: 'application/json' }, next: { revalidate: 900 } });
+    if (!response.ok) return null;
     const payload = await response.json();
-    const items = Array.isArray(payload) ? payload : payload?.stories || payload?.items || payload?.data || payload?.results || [];
-    if (!Array.isArray(items)) return [];
-    return items.filter((story: PublicStory) => story?.id && story?.title && !story.is_mature
-      && String(story.status || '').toLowerCase() === 'published'
-      && !['private', 'unlisted'].includes(String(story.visibility || '').toLowerCase())) as PublicStory[];
+    const creator = payload?.user || payload?.data || payload;
+    if (!creator?.id || typeof creator.username !== 'string' || creator.username.toLowerCase() !== username.toLowerCase()) return null;
+    return creator as PublicCreator;
+  } catch {
+    return null;
+  }
+}
+
+export async function getPublicStories(): Promise<PublicStory[]> {
+  // The backend intentionally has no public GET /stories collection route.
+  // Public story lists are exposed through /discover, in pages of up to 100.
+  const baseUrl = apiUrl('/discover');
+  if (!baseUrl) return [];
+  try {
+    const pageSize = 100;
+    const stories = new Map<string, PublicStory>();
+    // The backend caps offsets, so keep requests bounded and stop at its limit.
+    for (let offset = 0; offset <= 10_000; offset += pageSize) {
+      const url = new URL(baseUrl);
+      url.searchParams.set('limit', String(pageSize));
+      url.searchParams.set('offset', String(offset));
+      const response = await fetch(url, { headers: { Accept: 'application/json' }, next: { revalidate: 3600 } });
+      if (!response.ok) return [];
+      const payload = await response.json();
+      const items = Array.isArray(payload) ? payload : payload?.stories || payload?.items || payload?.data || payload?.results || [];
+      if (!Array.isArray(items)) return [];
+      for (const story of items as PublicStory[]) {
+        if (story?.id && story?.title && !story.is_mature
+          && String(story.status || '').toLowerCase() === 'published'
+          && !['private', 'unlisted'].includes(String(story.visibility || '').toLowerCase())) {
+          stories.set(story.id, story);
+        }
+      }
+      if (items.length < pageSize) break;
+    }
+    return [...stories.values()];
   } catch {
     return [];
   }

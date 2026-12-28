@@ -37,5 +37,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticEntries, ...storyEntries];
+  const creators = new Map<string, string | undefined>();
+  for (const story of stories) {
+    const username = story.author?.username?.trim();
+    if (!username) continue;
+    const current = creators.get(username);
+    const modified = story.updated_at || story.published_at;
+    if (!current || (modified && modified > current)) creators.set(username, modified);
+  }
+  const creatorEntries: MetadataRoute.Sitemap = [...creators].map(([username, lastModified]) => ({
+    url: new URL(`/creator/${encodeURIComponent(username)}`, siteUrl).toString(),
+    ...(lastModified ? { lastModified } : {}),
+    changeFrequency: 'weekly',
+    priority: 0.6,
+  }));
+
+  return [...staticEntries, ...creatorEntries, ...storyEntries];
 }

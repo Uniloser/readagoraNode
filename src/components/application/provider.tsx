@@ -22,9 +22,9 @@ const subscribeHydration=()=>()=>{};
 const clientHydrated=()=>true;
 const serverHydrated=()=>false;
 export function useApplication(){const value=useContext(Context);const hydrated=useSyncExternalStore(subscribeHydration,clientHydrated,serverHydrated);if(!value)throw Error('Missing ApplicationProvider');return hydrated?value:{...value,session:null,ready:false,sessionExpired:false};}
-export function useResource<T=any>(load:()=>Promise<T>,dependencies:unknown[]=[]){
- const [data,setData]=useState<T|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(''),[errorStatus,setErrorStatus]=useState<number|null>(null),[revision,setRevision]=useState(0);
+export function useResource<T=any>(load:()=>Promise<T>,dependencies:unknown[]=[],initialData?:T){
+ const initial=useRef(initialData),[data,setData]=useState<T|null>(initialData??null),[loading,setLoading]=useState(initialData===undefined),[error,setError]=useState(''),[errorStatus,setErrorStatus]=useState<number|null>(null),[revision,setRevision]=useState(0);
  const sequence=useRef(0),loader=useRef(load);loader.current=load;
- useEffect(()=>{const id=++sequence.current;setLoading(true);setError('');setErrorStatus(null);setData(null);void loader.current().then(value=>{if(id===sequence.current)setData(value);}).catch(e=>{if(id===sequence.current){setError(e.message||'Could not load this page.');setErrorStatus(e.status||null);}}).finally(()=>{if(id===sequence.current)setLoading(false);});return()=>{sequence.current++;};},[...dependencies,revision]);
+ useEffect(()=>{const id=++sequence.current;const hasSeed=initial.current!==undefined;initial.current=undefined;if(!hasSeed){setLoading(true);setData(null);}setError('');setErrorStatus(null);void loader.current().then(value=>{if(id===sequence.current)setData(value);}).catch(e=>{if(id===sequence.current){setError(e.message||'Could not load this page.');setErrorStatus(e.status||null);}}).finally(()=>{if(id===sequence.current)setLoading(false);});return()=>{sequence.current++;};},[...dependencies,revision]);
  return {data,setData,loading,error,errorStatus,reload:()=>setRevision(n=>n+1)};
 }

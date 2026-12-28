@@ -33,5 +33,31 @@ export async function generateMetadata({ params }: { params: Promise<{ storyId: 
 export default async function StoryPage({ params }: { params: Promise<{ storyId: string }> }) {
   const { storyId } = await params;
   if (!isUuid(storyId)) notFound();
-  return <ApplicationFrame><Story id={storyId} /></ApplicationFrame>;
+  const story = await getPublicStory(storyId);
+  if (!story) notFound();
+
+  const canonical = `https://readagora.com/story/${encodeURIComponent(storyId)}`;
+  const authorName = story.author?.display_name || story.author?.username || 'ReadAgora creator';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${canonical}#story`,
+    url: canonical,
+    name: story.title,
+    description: storyDescription(story),
+    genre: story.genre,
+    ...(story.cover_url ? { image: story.cover_url } : {}),
+    author: {
+      '@type': 'Person',
+      name: authorName,
+      ...(story.author?.username ? { url: `https://readagora.com/creator/${encodeURIComponent(story.author.username)}` } : {}),
+    },
+    ...(story.published_at ? { datePublished: story.published_at } : {}),
+    ...(story.updated_at ? { dateModified: story.updated_at } : {}),
+  };
+
+  return <ApplicationFrame>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+    <Story id={storyId} initialStory={story} />
+  </ApplicationFrame>;
 }
